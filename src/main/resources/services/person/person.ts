@@ -1,4 +1,4 @@
-import { notNullOrUndefined } from "/lib/nva";
+import { forceArray, notNullOrUndefined } from "/lib/nva";
 import { getPerson, searchPerson } from "/lib/nva/client";
 import { find } from "/lib/nva/utils";
 import { getOrganizationIdByAffiliation, getOrganizationName } from "/lib/nva/organizations";
@@ -9,6 +9,8 @@ import type {
   CustomSelectorServiceResponseHit,
 } from "@item-enonic-types/global/controller";
 import type { NVAPerson } from "/lib/nva/types";
+
+type Identifier = NVAPerson["identifiers"][number];
 
 /**
  * Custom selector service for picking NVA contributors (persons) in Content Studio.
@@ -67,7 +69,7 @@ export function get(
 }
 
 function nvaPersonToHit(person: NVAPerson): CustomSelectorServiceResponseHit {
-  const id = person.identifiers[0].value;
+  const id = getCristinId(forceArray(person.identifiers)).value;
 
   const name = [
     findByType(person.names, "PreferredLastName")?.value ?? findByType(person.names, "LastName")?.value,
@@ -92,6 +94,10 @@ function nvaPersonToHit(person: NVAPerson): CustomSelectorServiceResponseHit {
       .filter(notNullOrUndefined)
       .join(", "),
   };
+}
+
+function getCristinId(identifiers: Identifier[]): Identifier {
+  return find(identifiers, (identifier) => identifier.type === "CristinIdentifier") ?? identifiers[0];
 }
 
 function findByType<T extends { type: string }>(xs: T[], type: T["type"]): T | undefined {

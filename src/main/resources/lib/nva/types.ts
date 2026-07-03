@@ -149,12 +149,10 @@ export type NVAPerson = {
   "@context": "https://bibsysdev.github.io/src/person-context.json";
   id: string;
   type: "Person";
-  identifiers: [
-    {
-      type: string;
-      value: string;
-    },
-  ];
+  identifiers: {
+    type: string;
+    value: string;
+  }[];
   names: {
     type: "PreferredFirstName" | "LastName" | "FirstName" | "PreferredLastName";
     value: string;
