@@ -2,7 +2,7 @@
 
 Enonic XP 7 app `no.item.nva` (XP 7.16) that imports publications from NVA's API into the local repo `no.item.nva.results`, and offers Content Studio selectors for results, persons, categories and funding. It replaces `xp-cristin`. Several customers install it, each with its own `institution` in `no.item.xp.nva.cfg`.
 
-**Branches:** `main` is the XP 7 line (1.x; NIVA). `next` is the XP 8 line (2.x; CICERO). Fix on `main` and merge `main` → `next`, never the other way. See "XP 7 and XP 8" in `nva-upgrade.md`.
+**XP 7 line (`main`, 1.x, NIVA), this folder `~/apps/xp-nva`.** XP 8 work (`next`, 2.x, CICERO) happens in the worktree `~/apps/xp-nva-next`, not here. Fix on a branch from `main` → PR to `main`, then merge `main` → `next`, never the other way. See "XP 7 and XP 8" in `nva-upgrade.md`.
 
 **Next work:** `nva-upgrade.md` is the handoff for the release needed before Sikt's 28 Feb 2027 change. It lists the decisions and tasks in order. Read it first.
 
